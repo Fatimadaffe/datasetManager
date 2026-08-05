@@ -18,7 +18,9 @@ def Menu():
     print("5. Modifier")
     print("6. Supprimer")
     print("7. Statistiques")
-    print("8. Quitter")
+    print("8. Sauvegarder dans un fichier CSV")
+    print("9. Charger et afficher le fichier CSV")
+    print("10. Quitter")
 
 #if choix == "1":
 def Ajout():
@@ -28,11 +30,25 @@ def Ajout():
 
     domaine= input("Domaine : ")
 
-    lignes=int(input("Nombre de lignes : "))
+    while True:
+         try:
+             lignes = int(input("Nombre de lignes : "))
+             break
+         except ValueError:
+             print("Veuillez saisir un nombre entier.")
+    while True:
+         try:
+             colonnes = int(input("Nombre de colonnes : "))
+             break
+         except ValueError:
+             print("Veuillez saisir un nombre entier.")
 
-    colonnes=int(input("Nombre de colonnes : "))
-
-    taille=float(input("Taille (Mo) : "))
+    while True:
+         try:
+             taille = float(input("Taille (Mo) : "))
+             break
+         except ValueError:
+             print("Veuillez saisir un nombre entier.")       
 
     format_fichier=input("Format (CSV ou JSON) : ").lower()
 
@@ -181,8 +197,58 @@ def Statistiques():
         for dom, nb in repartition_domaines.items():
             print(f"   - {dom} : {nb}")  
 
+def Sauvegarde():
+    if len(datasets) == 0:
+        print("Aucun dataset à sauvegarder.")
+
+    else:
+        fichier = open("datasets.csv", "w", encoding="utf-8")
+
+        fichier.write("Nom;Domaine;Lignes;Colonnes;Taille;Format;Public\n")
+
+        for d in datasets:
+            ligne = (
+                f'{d["nom"]};'
+                f'{d["domaine"]};'
+                f'{d["lignes"]};'
+                f'{d["colonnes"]};'
+                f'{d["taille"]};'
+                f'{d["format"]};'
+                f'{d["public"]}\n'
+            )
+
+            fichier.write(ligne)
+
+        fichier.close()
+
+        print("Datasets sauvegardés avec succès.")
+
+def Recharge():
+     try:
+
+        fichier = open("datasets.csv", "r", encoding="utf-8")
+
+        contenu = fichier.readlines()
+
+        if len(contenu) <= 1:
+            raise ValueError
+
+        print("\n===== Contenu du fichier =====")
+
+        for ligne in contenu:
+            print(ligne.strip())
+
+        fichier.close()
+
+     except FileNotFoundError:
+         print("Le fichier datasets.csv n'existe pas.")
+
+     except ValueError:
+         print("Le fichier est vide.")
+
+
 def Sortie():
-#elif choix == "8":
+#elif choix == "10":
         print("Au revoir.")
         exit()
    
@@ -207,6 +273,10 @@ def main():
         elif choix == "7":
             Statistiques()
         elif choix == "8":
+            Sauvegarde()
+        elif choix == "9":
+            Recharge()
+        elif choix == "10":        
             Sortie()
         else:
             print("Choix invalide.")    
