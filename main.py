@@ -53,7 +53,7 @@ domaines = {
 }
 
 datasets = []
-while True:
+def Menu():
 
     print("\n===== MENU =====")
     print("1. Ajouter un dataset")
@@ -64,10 +64,9 @@ while True:
     print("6. Supprimer")
     print("7. Statistiques")
     print("8. Quitter")
-    choix = input("Votre choix : ")
 
-    if choix == "1":
-   #def ajouter_dataset():
+    #if choix == "1":
+    def Ajout():
         print("========== Ajout d'un dataset ========")
 
         nom=input("Nom du dataset : ")
@@ -118,12 +117,14 @@ while True:
 
         print(f'\nDataset "{dataset["nom"]}" ajouté avec succès.')
 
-    elif choix == "2":
+    def Affichage():
+    #elif choix == "2":
         print("Affichage...")
         for d in datasets:
             print(d)
 
-    elif choix == "3":
+    def Recherche():
+    #elif choix == "3":
         if not datasets:
              print("Dataset non trouvé. Veuillez saisir un dataset existant.")
         else:
@@ -144,7 +145,8 @@ while True:
                  print("Dataset non trouvé. Veuillez saisir un dataset existant.")
 
              
-    elif choix == "4":
+    def Recherche():
+    #elif choix == "4":
          print("Trie .......")
          datasets.sort(key=lambda x: x["nom"])
 
@@ -153,7 +155,8 @@ while True:
          for d in datasets:
              print("-", d["nom"])
 
-    elif choix == "5":
+    def Modification():
+    #elif choix == "5":
          print("Modification .......")
          
          while True:
@@ -174,7 +177,8 @@ while True:
              else:
                  print("Dataset inexistant.")
         
-    elif choix == "6":
+    def Suppression():
+    #elif choix == "6":
         while True:
              nom_sup = input("Nom du dataset à supprimer : ")
 
@@ -192,7 +196,8 @@ while True:
              else:
                  print("Merci de choisir un dataset existant.")
 
-    elif choix == "7":
+    def Statistiques():
+    #elif choix == "7":
 
     # Partie 6 : statistique de la liste de datasets
         nombre_datasets = len(datasets)
@@ -221,13 +226,57 @@ while True:
             for dom, nb in repartition_domaines.items():
                 print(f"   - {dom} : {nb}")  
 
-    elif choix == "8":
+    def Sortie():
+    #elif choix == "8":
          print("Au revoir.")
-         break
-    else:
-         print("Choix invalide.")
+         exit()
+   
 
 
+def main():
+    while True:
+        Menu()
+        choix = input("Votre choix : ").strip()
+        if choix == "1":
+            Ajout()
+        elif choix == "2":
+            Affichage()
+        elif choix == "3":
+            Recherche()
+        elif choix == "4":
+            Trie()
+        elif choix == "5":
+            Modification()
+        elif choix == "6":
+            Suppression()
+        elif choix == "7":
+            Statistiques()
+        elif choix == "8":
+            Sortie()
+        else:
+            print("Choix invalide.")    
+        #elif choix == "9":
+         #   quitter_application()
+        #else:
+         #   print("Choix invalide, veuillez réessayer.")
+        #choix = demander_choix()
+
+        #if choix == "11":
+        #    print("Fermeture de l'application. À bientôt !")
+         #   break
+
+# # alors ça c pour lui dire d'executer le code qui se trouve dans le main
+if __name__ == "__main__":
+    main()
+         action = ACTIONS.get(choix)
+         if action is None:
+            print("Choix invalide, veuillez réessayer.")
+            continue
+
+        try:
+            action()
+        except Exception as erreur:
+            print(f"Une erreur inattendue est survenue : {erreur}")
 #     Domaines Autorisés ==============
 
 
